@@ -18,9 +18,11 @@ Vocabulary is locked in code and UI: *simulated allocation*,
 
 ## Status
 
-Early development. Current phase: Phase 2 — synthetic research engine
-(synthetic multi-stage liquidity dataset, validation, descriptive measures,
-allocation policies, replay engine, temporal-correctness property tests).
+Phase 2–4 delivered: synthetic research engine, notebook client, and the
+interactive replay. Current phase: Phase 5 — licensed real-data integration
+(NGX adapter), blocked on the external licensing decision by design. The
+remaining Phase 3 work is rendering the report bundle in the notebook, which
+reuses the same facade.
 
 ## Layout
 
@@ -44,6 +46,9 @@ pip install -e ".[dev]"
 python -m pytest -q
 python scripts/build_demo_dataset.py
 python scripts/demo_probe.py
+
+# Phase 4 — interactive replay (5 screens: setup, explorer, replay, comparison, evidence)
+streamlit run app/streamlit_app.py
 ```
 
 402 tests, all green. The demo dataset is synthetic (52 sessions); on it all

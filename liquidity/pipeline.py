@@ -599,6 +599,17 @@ def render_bundle(
     return render(results, descriptive, manifest, params_by_policy=params_by_policy)
 
 
+def lint_text(text: str) -> tuple[str, ...]:
+    """Vocabulary lint for interface-rendered strings (locked-vocabulary guard).
+
+    The application calls this on every string it renders so a UI surface can
+    never contradict the locked vocabulary — the same guard the report renderer
+    applies to itself, exposed through the facade rather than imported directly.
+    """
+    check = _symbol("liquidity.report.vocabulary", "check_report_text")
+    return tuple(check(text))
+
+
 # --------------------------------------------------------------------------- #
 # 5. run_demo (scripts / notebook convenience)
 # --------------------------------------------------------------------------- #
@@ -659,6 +670,7 @@ __all__ = [
     "describe",
     "first_replay_session_date",
     "load_dataset",
+    "lint_text",
     "render_bundle",
     "run_demo",
     "run_policies",
