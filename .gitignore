@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+# Local immutable snapshots stay out of git (content-addressed by hash)
+data/snapshots/
+data/work/

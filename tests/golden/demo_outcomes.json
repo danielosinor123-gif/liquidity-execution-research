@@ -1,0 +1,51 @@
+{
+  "arrival_basis": "LAST_PRE_START_SESSION",
+  "dataset_id": "ds:698676b0f7507f3d9f0d95af959c8167c8fdcbe2de08221da767236b4e298b6a",
+  "engine_version": "0.2.0.dev0+phase2",
+  "horizon_sessions": 40,
+  "note": "Hand-reviewed golden values. Review the printed table before trusting these hashes; re-freezing without review hides drift.",
+  "order_shares": 8000000,
+  "policies": [
+    {
+      "allocated_total": 7733334,
+      "blocked_session_count": 1,
+      "breach_session_count": 25,
+      "canonical_sha256": "21463d536251ffea71427eca522d48aa55c5768dc14a2535fc6d0cad560bf7cb",
+      "complete": false,
+      "policy_id": "EW",
+      "residual_shares": 266666,
+      "simulated_proceeds_kobo": 9919200174
+    },
+    {
+      "allocated_total": 7169225,
+      "blocked_session_count": 5,
+      "breach_session_count": 28,
+      "canonical_sha256": "46f2dd02043cfa871455242057cac20fa4f8552e746314513e1001550eab633b",
+      "complete": false,
+      "policy_id": "HC",
+      "residual_shares": 830775,
+      "simulated_proceeds_kobo": 9217984670
+    },
+    {
+      "allocated_total": 4072139,
+      "blocked_session_count": 6,
+      "breach_session_count": 20,
+      "canonical_sha256": "9a33c1ee680055f39c56e699e559433d1aa7cbdf2a023ffb268d8f079ca4a817",
+      "complete": false,
+      "policy_id": "AT",
+      "residual_shares": 3927861,
+      "simulated_proceeds_kobo": 5094193676
+    },
+    {
+      "allocated_total": 4574651,
+      "blocked_session_count": 5,
+      "breach_session_count": 0,
+      "canonical_sha256": "191e34b663df080088c1832867a46738925bd3cd3a41ce6d20e129d64c7918d1",
+      "complete": false,
+      "policy_id": "RV",
+      "residual_shares": 3425349,
+      "simulated_proceeds_kobo": 5814652267
+    }
+  ],
+  "seed": 20260101
+}
