@@ -45,17 +45,22 @@ def demo(tmp_path_factory):
 # --------------------------------------------------------------------------- #
 
 
-def test_notebook_imports_only_the_facade():
-    notebook = REPO_ROOT / "notebook" / "phase2_demo.ipynb"
-    if not notebook.exists():
-        pytest.skip("notebook not written yet")
-    text = notebook.read_text(encoding="utf-8")
-    for forbidden in FORBIDDEN_CLIENT_IMPORTS:
-        assert forbidden not in text, (
-            f"notebook imports {forbidden} directly; callers must use "
-            "liquidity.pipeline only"
-        )
-    assert "liquidity.pipeline" in text
+def test_notebooks_import_only_the_facade():
+    notebooks_dir = REPO_ROOT / "notebooks"
+    if not notebooks_dir.exists():
+        pytest.skip("notebooks not written yet")
+    notebooks = sorted(notebooks_dir.glob("*.ipynb"))
+    assert notebooks, "no notebooks found"
+    for notebook in notebooks:
+        text = notebook.read_text(encoding="utf-8")
+        for forbidden in FORBIDDEN_CLIENT_IMPORTS:
+            assert forbidden not in text, (
+                f"{notebook.name} imports {forbidden} directly; callers must use "
+                "liquidity.pipeline only"
+            )
+        assert (
+            "liquidity.pipeline" in text or "from liquidity import pipeline" in text
+        ), f"{notebook.name} must call the facade"
 
 
 def test_app_imports_only_the_facade_if_present():
