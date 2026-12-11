@@ -46,7 +46,6 @@ def load_run(order_shares: int, horizon: int, alpha_pct: int) -> dict:
     build = pipeline.build_synthetic_dataset()
     descriptive = pipeline.describe(build.dataset)
     params = pipeline.default_policy_params()
-    params["HC"]["policy_id"] = "HC"
     results = pipeline.run_policies(
         build.dataset,
         params,
@@ -122,7 +121,7 @@ chart = pd.DataFrame(
         "volume": [r.volume_shares for r in observed],
         "flags": [", ".join(r.quality_flags) for r in observed],
     }
-]
+)
 col_price, col_volume = st.columns(2)
 with col_price:
     fig = go.Figure(go.Scatter(x=chart["session"], y=chart["close_kobo"], mode="lines+markers"))
